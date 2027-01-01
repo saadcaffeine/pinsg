@@ -47,7 +47,8 @@ if ( $sent ) header( 'Cache-Control: no-store' );
   @media (prefers-reduced-motion: reduce) { .long, .short { animation:none; } }
   h1 { display:flex; align-items:flex-end; gap:.12em; margin:1.5rem 0 2.75rem;
     font-size:clamp(4rem,19vw,11rem); line-height:.95; letter-spacing:-.055em; font-weight:700; }
-  h1 svg { height:.8em; width:auto; margin-bottom:.08em; fill:var(--pin); flex:none; }
+  .home { flex:none; margin-bottom:.08em; border-radius:.05em; }
+  h1 svg { display:block; height:.8em; width:auto; fill:var(--pin); }
   .hole { fill:var(--bg); transform-origin:12px 12px; animation:breathe 5s ease-in-out infinite; }
   @keyframes breathe { 0%, 100% { transform:scale(.8); } 45%, 55% { transform:scale(1.2); } }
   @media (prefers-reduced-motion: reduce) { .hole { animation:none; } }
@@ -55,7 +56,7 @@ if ( $sent ) header( 'Cache-Control: no-store' );
   .lost { margin-top:2rem; color:var(--soft); }
   footer { border-top:1px solid var(--line); padding-top:1.5rem; }
   footer p { margin-bottom:1rem; }
-  footer .powered { margin:1rem 0 0; color:var(--soft); font-size:1rem; }
+  footer .powered { margin:1rem 0 0; color:var(--soft); font-size:.875rem; }
   form, .made { max-width:46rem; margin-top:2rem; }
   label { display:block; font-weight:600; margin-bottom:.4rem; }
   .row { display:flex; gap:.6rem; flex-wrap:wrap; margin-bottom:1rem; }
@@ -63,6 +64,7 @@ if ( $sent ) header( 'Cache-Control: no-store' );
   input, button { font:inherit; padding:.7rem .9rem; border-radius:.4rem; border:1px solid var(--soft); }
   input { background:transparent; color:inherit; }
   button { background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:600; cursor:pointer; }
+  .go { display:block; margin-top:1.25rem; padding:.8rem 2rem; }
   :focus-visible { outline:3px solid #72a4f2; outline-offset:2px; }
   .hint { color:var(--soft); font-size:1rem; font-weight:400; }
   p.hint { margin-bottom:1.25rem; }
@@ -83,7 +85,7 @@ if ( $sent ) header( 'Cache-Control: no-store' );
     <span class="long">https://www.example.com/a/very/long/address?that=nobody&amp;wants=to&amp;type=out&amp;by=hand</span>
     <span class="short">pin.sg/easy</span>
   </div>
-  <h1><svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 0a12 12 0 0 0-12 12c0 8 12 22 12 22s12-14 12-22A12 12 0 0 0 12 0Z"/><circle class="hole" cx="12" cy="12" r="4.5"/></svg>pin.sg</h1>
+  <h1><a class="home" href="/" aria-label="pin.sg homepage"><svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 0a12 12 0 0 0-12 12c0 8 12 22 12 22s12-14 12-22A12 12 0 0 0 12 0Z"/><circle class="hole" cx="12" cy="12" r="4.5"/></svg></a>pin.sg</h1>
   <p>Shorter links go better with the Little Red Dot</p>
 <?php if ( isset( $result['link'] ) ) : ?>
   <div class="made" role="status">
@@ -115,7 +117,6 @@ if ( $sent ) header( 'Cache-Control: no-store' );
     <label for="url"><?= isset( $result['link'] ) ? 'Shorten another' : 'Paste a long link' ?></label>
     <div class="row">
       <input id="url" name="url" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="2000" required placeholder="https://" value="<?= isset( $result['error'] ) ? $e( $url ) : '' ?>">
-      <button type="submit">Shorten</button>
     </div>
     <label for="keyword">Choose your own ending <span class="hint">(optional)</span></label>
     <div class="row ending">
@@ -124,6 +125,7 @@ if ( $sent ) header( 'Cache-Control: no-store' );
     </div>
     <p class="hint" id="keyword-hint">3 to 30 letters or numbers. Leave it blank for a random one.</p>
     <div class="g-recaptcha" data-sitekey="<?= $e( PINSG_RECAPTCHA_SITE_KEY ) ?>"></div>
+    <button type="submit" class="go">Shorten link</button>
   </form>
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 <?php endif; ?>
