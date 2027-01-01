@@ -12,7 +12,7 @@ pin.sg is powered by [YOURLS](https://yourls.org), © The YOURLS Contributors, M
 | `user/pinsg-form.php` | Checks each submission: reCAPTCHA, limits, Safe Browsing and custom endings |
 | `user/plugins/pinsg-qr/` | YOURLS plugin that adds QR codes: `/ending.qr` for SVG, `/ending.qr.png` for PNG |
 | `user/config-sample.php` | Every setting, with the private ones blank |
-| `user/favicon.svg` | The site icon |
+| `user/favicon.svg`, `user/favicon.ico`, `user/apple-touch-icon.png` | The site icons |
 | `backup/pinsg-backup.sh` | Nightly backup of the database and settings |
 
 ## Setup
