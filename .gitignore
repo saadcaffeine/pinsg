@@ -1,0 +1,18 @@
+# Settings with passwords and keys. Never commit these.
+config.php
+config.php.*
+config.php~
+config*.bak
+.env*
+*.pem
+*.key
+
+# Server files, backups and logs
+.htaccess
+.htpasswd
+*.sql
+*.gz
+*.zip
+*.log
+
+.DS_Store
